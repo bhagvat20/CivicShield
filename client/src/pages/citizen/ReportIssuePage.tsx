@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Compass,
   MapPin,
+  Search,
   Send,
   Building2,
 } from 'lucide-react';
@@ -14,14 +15,38 @@ import { CategoryRef, DepartmentRef, WARDS } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { ComplaintMap } from '../../components/map/ComplaintMap';
 
+const INDIA_CITIES: Array<{ label: string; state: string; lat: number; lng: number }> = [
+  { label: 'All India', state: 'India', lat: 22.5937, lng: 78.9629 },
+  { label: 'Mumbai', state: 'Maharashtra', lat: 19.076, lng: 72.8777 },
+  { label: 'Delhi NCR', state: 'Delhi', lat: 28.6139, lng: 77.209 },
+  { label: 'Bengaluru', state: 'Karnataka', lat: 12.9716, lng: 77.5946 },
+  { label: 'Ahmedabad', state: 'Gujarat', lat: 23.0225, lng: 72.5714 },
+  { label: 'Surat', state: 'Gujarat', lat: 21.1702, lng: 72.8311 },
+  { label: 'Pune', state: 'Maharashtra', lat: 18.5204, lng: 73.8567 },
+  { label: 'Hyderabad', state: 'Telangana', lat: 17.385, lng: 78.4867 },
+  { label: 'Chennai', state: 'Tamil Nadu', lat: 13.0827, lng: 80.2707 },
+  { label: 'Kolkata', state: 'West Bengal', lat: 22.5726, lng: 88.3639 },
+  { label: 'Jaipur', state: 'Rajasthan', lat: 26.9124, lng: 75.7873 },
+  { label: 'Lucknow', state: 'Uttar Pradesh', lat: 26.8467, lng: 80.9462 },
+  { label: 'Kochi', state: 'Kerala', lat: 9.9312, lng: 76.2673 },
+];
+
 export function ReportIssuePage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [categories, setCategories] = useState<CategoryRef[]>([]);
   const [selectedCoords, setSelectedCoords] = useState<{ lat: number; lng: number }>({
-    lat: 12.9716,
-    lng: 77.619,
+    lat: 22.5937,
+    lng: 78.9629,
   });
+  const [mapView, setMapView] = useState<{ center: [number, number]; zoom: number }>({
+    center: [22.5937, 78.9629],
+    zoom: 5,
+  });
+  const [locationQuery, setLocationQuery] = useState('');
+  const [searchingLocation, setSearchingLocation] = useState(false);
+  const [searchMessage, setSearchMessage] = useState('');
+  const [searchResults, setSearchResults] = useState<Array<{ display_name: string; lat: string; lon: string }>>([]);
   const [photos, setPhotos] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -32,7 +57,7 @@ export function ReportIssuePage() {
     description: '',
     categoryId: '',
     address: '',
-    ward: user?.ward || WARDS[0],
+    ward: user?.ward || '',
     landmark: '',
     incidentDate: new Date().toISOString().slice(0, 10),
     contactPhone: user?.phone || '',
@@ -65,17 +90,104 @@ export function ReportIssuePage() {
     setPreviews(files.map((f) => URL.createObjectURL(f)));
   };
 
+  const reverseGeocode = async (lat: number, lng: number) => {
+    try {
+      const resp = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=16&addressdetails=1`
+      );
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data?.display_name) {
+        const addr = data.address || {};
+        const city = addr.city || addr.town || addr.village || addr.county || addr.state_district || '';
+        const state = addr.state || '';
+        const area = addr.suburb || addr.neighbourhood || '';
+        const wardLabel = [area, city, state].filter(Boolean).join(', ');
+        setForm((prev) => ({
+          ...prev,
+          address: data.display_name.slice(0, 220),
+          ward: wardLabel || prev.ward,
+        }));
+      }
+    } catch {
+      // Ignore reverse geocode failure silently; manual input still works
+    }
+  };
+
+  const handlePickCoords = (coords: { lat: number; lng: number }) => {
+    setSelectedCoords(coords);
+    reverseGeocode(coords.lat, coords.lng);
+  };
+
+  const handleSearchIndia = async () => {
+    const q = locationQuery.trim();
+    if (!q) return;
+    setSearchingLocation(true);
+    setSearchMessage('');
+    setSearchResults([]);
+    try {
+      const resp = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=5&q=${encodeURIComponent(q)}`
+      );
+      if (!resp.ok) throw new Error('Search service unavailable');
+      const items = (await resp.json()) as Array<{ display_name: string; lat: string; lon: string }>;
+      if (!items.length) {
+        setSearchMessage('Koi matching location India mein nahi mili. City/PIN code try karo.');
+      } else {
+        setSearchResults(items);
+        if (items.length === 1) {
+          selectSearchResult(items[0]);
+        }
+      }
+    } catch {
+      setSearchMessage('Location search abhi unreachable hai — map par click karke ya city button se pin set karo.');
+    } finally {
+      setSearchingLocation(false);
+    }
+  };
+
+  const selectSearchResult = (item: { display_name: string; lat: string; lon: string }) => {
+    const lat = Number(parseFloat(item.lat).toFixed(6));
+    const lng = Number(parseFloat(item.lon).toFixed(6));
+    setSelectedCoords({ lat, lng });
+    setMapView({ center: [lat, lng], zoom: 13 });
+    setSearchResults([]);
+    setLocationQuery(item.display_name);
+    const parts = item.display_name.split(',').map((s) => s.trim()).filter(Boolean);
+    const shortWard = parts.slice(0, 3).join(', ');
+    setForm((prev) => ({
+      ...prev,
+      address: item.display_name.slice(0, 220),
+      ward: shortWard || prev.ward,
+    }));
+  };
+
+  const jumpToCity = (city: { label: string; state: string; lat: number; lng: number }) => {
+    const isAllIndia = city.label === 'All India';
+    setSelectedCoords({ lat: city.lat, lng: city.lng });
+    setMapView({ center: [city.lat, city.lng], zoom: isAllIndia ? 5 : 12 });
+    setSearchResults([]);
+    setSearchMessage('');
+    if (!isAllIndia) {
+      setForm((prev) => ({
+        ...prev,
+        ward: `${city.label}, ${city.state}`,
+      }));
+    }
+  };
+
   const handleUseMyLocation = () => {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setSelectedCoords({
-          lat: Number(pos.coords.latitude.toFixed(6)),
-          lng: Number(pos.coords.longitude.toFixed(6)),
-        });
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        setSelectedCoords({ lat, lng });
+        setMapView({ center: [lat, lng], zoom: 15 });
+        reverseGeocode(lat, lng);
       },
       () => {
-        setError('Unable to access browser GPS. Click on the map to set the issue location.');
+        setError('Unable to access browser GPS. Search any city in India or click on the map.');
       }
     );
   };
@@ -311,14 +423,73 @@ export function ReportIssuePage() {
             </div>
 
             <p className="text-xs text-slate-500">
-              Click on the map or drag the pin to capture exact issue coordinates.
+              Pure India mein kahin bhi search karo, city choose karo, GPS use karo, ya map par click/drag karke exact pin set karo.
             </p>
+
+            {/* All-India Search Box */}
+            <div className="space-y-2">
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    className="input-field !pl-9 !py-2 text-xs"
+                    placeholder="Search any city, area, or PIN code in India (e.g., Surat, Jaipur, Bandra)..."
+                    value={locationQuery}
+                    onChange={(e) => setLocationQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleSearchIndia();
+                      }
+                    }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSearchIndia}
+                  disabled={searchingLocation}
+                  className="btn-primary !py-2 !px-3.5 !text-xs shrink-0"
+                >
+                  {searchingLocation ? 'Finding...' : 'Search'}
+                </button>
+              </div>
+              {searchMessage && <p className="text-[11px] text-amber-700">{searchMessage}</p>}
+              {searchResults.length > 0 && (
+                <div className="rounded-lg border border-slate-200 bg-white divide-y divide-slate-100 max-h-40 overflow-y-auto shadow-sm">
+                  {searchResults.map((r, i) => (
+                    <button
+                      key={`${r.lat}-${r.lon}-${i}`}
+                      type="button"
+                      onClick={() => selectSearchResult(r)}
+                      className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition"
+                    >
+                      {r.display_name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {INDIA_CITIES.map((c) => (
+                  <button
+                    key={c.label}
+                    type="button"
+                    onClick={() => jumpToCity(c)}
+                    className="px-2 py-1 rounded-md text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-teal-50 hover:border-teal-300 hover:text-teal-800 transition"
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             <ComplaintMap
               pickerMode
+              center={mapView.center}
+              zoom={mapView.zoom}
               pickedCoords={selectedCoords}
-              onPickCoords={setSelectedCoords}
-              height="280px"
+              onPickCoords={handlePickCoords}
+              height="300px"
             />
 
             <div className="grid grid-cols-2 gap-3">
@@ -351,17 +522,25 @@ export function ReportIssuePage() {
             </div>
 
             <div>
-              <label className="label-text">Ward / Zone *</label>
-              <select
+              <label className="label-text">City / State / Ward *</label>
+              <input
+                type="text"
                 required
+                minLength={2}
+                list="india-location-suggestions"
                 className="input-field"
+                placeholder="e.g., Surat, Gujarat or Bandra West, Mumbai"
                 value={form.ward}
                 onChange={(e) => setForm({ ...form, ward: e.target.value })}
-              >
-                {WARDS.map((w) => (
-                  <option key={w} value={w}>{w}</option>
+              />
+              <datalist id="india-location-suggestions">
+                {INDIA_CITIES.filter((c) => c.label !== 'All India').map((c) => (
+                  <option key={c.label} value={`${c.label}, ${c.state}`} />
                 ))}
-              </select>
+                {WARDS.map((w) => (
+                  <option key={w} value={w} />
+                ))}
+              </datalist>
             </div>
 
             <div>

@@ -48,8 +48,8 @@ export function ComplaintMap({
   showHotspots = false,
   markerMode = 'priority',
   height = '440px',
-  center = [12.966, 77.615],
-  zoom = 12,
+  center = [22.5937, 78.9629],
+  zoom = 5,
   pickerMode = false,
   pickedCoords = null,
   onPickCoords,
@@ -106,6 +106,13 @@ export function ComplaintMap({
     };
   }, []);
 
+  // Re-center map smoothly when parent passes a new center/zoom (e.g., All-India city search)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.flyTo(center, zoom, { duration: 0.7 });
+  }, [center[0], center[1], zoom]);
+
   // Update picker pin
   useEffect(() => {
     const map = mapRef.current;
@@ -131,7 +138,7 @@ export function ComplaintMap({
       }
       map.panTo([pickedCoords.lat, pickedCoords.lng], { animate: true });
     }
-  }, [pickedCoords, pickerMode]);
+  }, [pickedCoords?.lat, pickedCoords?.lng, pickerMode]);
 
   // Update complaint markers
   useEffect(() => {

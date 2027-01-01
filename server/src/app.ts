@@ -29,6 +29,32 @@ export function createApp() {
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'", "'unsafe-inline'"],
+          styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://unpkg.com'],
+          fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
+          imgSrc: [
+            "'self'",
+            'data:',
+            'blob:',
+            'https://*.tile.openstreetmap.org',
+            'https://tile.openstreetmap.org',
+            'https://*.basemaps.cartocdn.com',
+            'https://unpkg.com',
+          ],
+          connectSrc: [
+            "'self'",
+            'ws:',
+            'wss:',
+            'https://nominatim.openstreetmap.org',
+            'https://*.tile.openstreetmap.org',
+            'https://*.basemaps.cartocdn.com',
+          ],
+          objectSrc: ["'none'"],
+        },
+      },
     })
   );
 
