@@ -26,6 +26,7 @@ import { AdminDepartmentsPage } from './pages/admin/AdminDepartmentsPage';
 import { AdminUsersPage } from './pages/admin/AdminUsersPage';
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 import { AdminAuditLogsPage } from './pages/admin/AdminAuditLogsPage';
+import { AdminDatabasePage } from './pages/admin/AdminDatabasePage';
 
 function ProtectedRoute({
   children,
@@ -170,6 +171,14 @@ export default function App() {
           element={
             <ProtectedRoute roles={['admin']}>
               <AdminAuditLogsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/database"
+          element={
+            <ProtectedRoute roles={['admin']}>
+              <AdminDatabasePage />
             </ProtectedRoute>
           }
         />

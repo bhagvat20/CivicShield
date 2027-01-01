@@ -40,7 +40,7 @@ export function LandingPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F4F7FA] text-slate-900">
+    <div className="min-h-screen bg-[#F4F8F6] text-slate-900">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-navy-900/95 backdrop-blur border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -89,7 +89,7 @@ export function LandingPage() {
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 20% 20%, #14B8A6 0%, transparent 45%), radial-gradient(circle at 80% 60%, #2563EB 0%, transparent 45%)',
+              'radial-gradient(circle at 20% 20%, #10B981 0%, transparent 45%), radial-gradient(circle at 80% 60%, #2563EB 0%, transparent 45%)',
           }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
@@ -230,7 +230,7 @@ export function LandingPage() {
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold">Dedicated Role-Based Portals</h2>
               <p className="text-sm text-slate-300 mt-1">
-                Sign in with the pre-seeded demo credentials on the login screen (password: <code className="text-teal-300">Civic@2026</code>).
+                Sign in with the pre-seeded demo credentials on the login screen (password: <code className="text-saffron-500">JanSeva@2027</code>).
               </p>
             </div>
             <Link to="/login" className="btn-primary">
@@ -240,10 +240,10 @@ export function LandingPage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { role: 'Citizen', email: 'citizen@civicshield.gov', desc: 'Report issues with map pin & photos, track status, rate resolution or reopen.' },
-              { role: 'Dept. Officer', email: 'roads.officer@civicshield.gov', desc: 'Verify reports, link duplicates, dispatch workers, monitor department SLA.' },
-              { role: 'Field Worker', email: 'roads.worker@civicshield.gov', desc: 'View assigned locations, update work progress, upload before & after evidence.' },
-              { role: 'Gov. Admin', email: 'admin@civicshield.gov', desc: 'Configure departments, routing rules, SLAs, risk weights, and audit logs.' },
+              { role: 'Citizen (Aarav)', email: 'aarav.sharma@citizen.in', desc: 'Report issues with map pin & photos, track status, rate resolution or reopen.' },
+              { role: 'Dept. Officer (Rajesh)', email: 'rajesh.kulkarni@civicshield.gov.in', desc: 'Verify reports, link duplicates, dispatch workers, monitor department SLA.' },
+              { role: 'Field Worker (Vikram)', email: 'vikram.gowda@civicshield.gov.in', desc: 'View assigned locations, update work progress, upload before & after evidence.' },
+              { role: 'Gov. Admin (Dr. Kavitha)', email: 'kavitha.rao@civicshield.gov.in', desc: 'Configure departments, routing rules, SLAs, risk weights, and audit logs.' },
             ].map((p) => (
               <div key={p.role} className="rounded-xl bg-white/5 border border-white/10 p-5">
                 <div className="flex items-center gap-2 text-teal-300 font-bold text-sm">

@@ -33,7 +33,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F4F7FA] p-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#F4F8F6] p-6">
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2 mb-6">
           <div className="w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center">
@@ -76,7 +76,7 @@ export function RegisterPage() {
                 className="input-field"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="priya@example.com"
+                placeholder="priya.sharma@citizen.in"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">

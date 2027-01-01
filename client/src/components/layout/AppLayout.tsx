@@ -7,6 +7,7 @@ import {
   Building2,
   ClipboardList,
   Clock,
+  Database,
   FilePlus2,
   FileText,
   Home,
@@ -51,6 +52,7 @@ export function AppLayout() {
         { label: 'User Management', to: '/admin/users', icon: Users },
         { label: 'Citizen Feedback', to: '/feedback-analytics', icon: MessageSquare },
         { label: 'Audit Logs', to: '/admin/audit-logs', icon: FileText },
+        { label: 'Database Explorer', to: '/admin/database', icon: Database },
         { label: 'System Settings', to: '/admin/settings', icon: Settings },
         { label: 'Notifications', to: '/notifications', icon: Bell },
       ];
@@ -98,7 +100,7 @@ export function AppLayout() {
     user?.departmentId && typeof user.departmentId === 'object' ? user.departmentId.name : null;
 
   return (
-    <div className="min-h-screen flex bg-[#F4F7FA]">
+    <div className="min-h-screen flex bg-[#F4F8F6]">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -113,10 +115,11 @@ export function AppLayout() {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
+        <div className="h-1 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] shrink-0" />
         <div className="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-400/40 flex items-center justify-center">
-              <Shield className="w-5 h-5 text-teal-400" />
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-saffron-500/50 flex items-center justify-center">
+              <Shield className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
               <div className="text-sm font-extrabold tracking-tight text-white leading-tight">

@@ -136,8 +136,8 @@ export function AdminDashboard() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="open" name="Open" fill="#0B1F3A" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="resolved" name="Resolved" fill="#0D9488" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="open" name="Open" fill="#0A2E22" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="resolved" name="Resolved" fill="#059669" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="breached" name="SLA Breached" fill="#DC2626" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -190,12 +190,12 @@ export function AdminDashboard() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="actual" name="Actual Reports" stroke="#0B1F3A" strokeWidth={2.5} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="actual" name="Actual Reports" stroke="#0A2E22" strokeWidth={2.5} dot={{ r: 4 }} />
                 <Line
                   type="monotone"
                   dataKey="projected"
                   name="Projected (Illustrative)"
-                  stroke="#0D9488"
+                  stroke="#059669"
                   strokeWidth={2.5}
                   strokeDasharray="6 4"
                   dot={{ r: 4 }}

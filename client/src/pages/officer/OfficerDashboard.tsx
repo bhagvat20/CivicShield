@@ -33,7 +33,7 @@ import {
   StatusBadge,
 } from '../../components/ui/Badges';
 
-const COLORS = ['#0B1F3A', '#0D9488', '#2563EB', '#D97706', '#EA580C', '#DC2626', '#7C3AED'];
+const COLORS = ['#0A2E22', '#059669', '#2563EB', '#D97706', '#EA580C', '#DC2626', '#7C3AED'];
 
 export function OfficerDashboard() {
   const { user } = useAuth();
@@ -146,7 +146,7 @@ export function OfficerDashboard() {
                   <XAxis dataKey="status" tick={{ fontSize: 10 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#0D9488" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" fill="#059669" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

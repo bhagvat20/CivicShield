@@ -21,7 +21,7 @@ const PRIORITY_COLORS: Record<string, string> = {
   Critical: '#DC2626',
   High: '#EA580C',
   Medium: '#D97706',
-  Low: '#0D9488',
+  Low: '#059669',
 };
 
 function createPinIcon(color: string, label?: string, pulse = false) {
@@ -112,7 +112,7 @@ export function ComplaintMap({
     if (!map || !pickerMode) return;
     if (pickedCoords) {
       if (!pickerMarkerRef.current) {
-        const icon = createPinIcon('#0D9488', '★', true);
+        const icon = createPinIcon('#059669', '★', true);
         pickerMarkerRef.current = L.marker([pickedCoords.lat, pickedCoords.lng], {
           icon,
           draggable: true,
@@ -149,8 +149,8 @@ export function ComplaintMap({
       const [lng, lat] = c.location.coordinates;
       bounds.push([lat, lng]);
 
-      const catColor = (c.categoryId as { color?: string })?.color || '#0D9488';
-      const prioColor = PRIORITY_COLORS[c.priority] || '#0D9488';
+      const catColor = (c.categoryId as { color?: string })?.color || '#059669';
+      const prioColor = PRIORITY_COLORS[c.priority] || '#059669';
       const pinColor = markerMode === 'category' ? catColor : prioColor;
       const isCrit = c.priority === 'Critical' && c.status !== 'Resolved';
 
@@ -168,14 +168,14 @@ export function ComplaintMap({
             <span style="font-size:11px;font-weight:700;color:#475569;">${c.trackingNumber}</span>
             <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:${prioColor};color:#fff;">${c.priority}</span>
           </div>
-          <div style="font-size:13px;font-weight:700;color:#0B1F3A;margin-bottom:4px;line-height:1.3;">${c.title}</div>
+          <div style="font-size:13px;font-weight:700;color:#0A2E22;margin-bottom:4px;line-height:1.3;">${c.title}</div>
           <div style="font-size:11px;color:#475569;margin-bottom:6px;">
             <div><strong>Category:</strong> ${catName}</div>
             <div><strong>Status:</strong> ${c.status} &bull; <strong>Risk:</strong> ${c.riskScore}/100</div>
             <div><strong>Ward:</strong> ${c.ward}</div>
             ${deptName ? `<div><strong>Dept:</strong> ${deptName}</div>` : ''}
           </div>
-          <a href="${detailUrl}" style="display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#0D9488;text-decoration:none;">View full dossier &rarr;</a>
+          <a href="${detailUrl}" style="display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#059669;text-decoration:none;">View full dossier &rarr;</a>
         </div>
       `);
 

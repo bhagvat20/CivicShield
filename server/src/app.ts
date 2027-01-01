@@ -5,6 +5,7 @@ import compression from 'compression';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
+import fs from 'fs';
 import { env } from './config/env';
 import { ensureUploadDir } from './middleware/upload';
 import { errorHandler } from './utils/errors';
@@ -102,13 +103,22 @@ export function createApp() {
   app.use('/api/v1/analytics', analyticsRoutes);
   app.use('/api/v1/admin', adminRoutes);
 
-  // 404 fallback
+  // 404 fallback for API routes
   app.use('/api/*', (_req, res) => {
     res.status(404).json({
       success: false,
       error: { code: 'NOT_FOUND', message: 'API endpoint not found' },
     });
   });
+
+  // Serve built React frontend directly with Express gzip compression for fast single-port loading
+  const clientDist = path.resolve(process.cwd(), '../client/dist');
+  if (fs.existsSync(clientDist)) {
+    app.use(express.static(clientDist, { maxAge: '1h', index: false }));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(clientDist, 'index.html'));
+    });
+  }
 
   app.use(errorHandler);
   return app;

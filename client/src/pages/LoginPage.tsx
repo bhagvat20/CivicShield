@@ -5,10 +5,10 @@ import { useAuth, getHomePathForRole } from '../context/AuthContext';
 import { getApiErrorMessage } from '../services/api';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Citizen', email: 'citizen@civicshield.gov', badge: 'bg-teal-50 text-teal-700 border-teal-200' },
-  { label: 'Roads Officer', email: 'roads.officer@civicshield.gov', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
-  { label: 'Field Worker', email: 'roads.worker@civicshield.gov', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-  { label: 'Gov. Admin', email: 'admin@civicshield.gov', badge: 'bg-navy-900 text-teal-300 border-navy-800' },
+  { label: 'Citizen (Aarav)', email: 'aarav.sharma@citizen.in', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  { label: 'Officer (Rajesh)', email: 'rajesh.kulkarni@civicshield.gov.in', badge: 'bg-orange-50 text-orange-800 border-orange-200' },
+  { label: 'Worker (Vikram)', email: 'vikram.gowda@civicshield.gov.in', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+  { label: 'Admin (Dr. Kavitha)', email: 'kavitha.rao@civicshield.gov.in', badge: 'bg-navy-900 text-emerald-300 border-navy-800' },
 ];
 
 export function LoginPage() {
@@ -35,17 +35,17 @@ export function LoginPage() {
 
   const quickFill = (demoEmail: string) => {
     setEmail(demoEmail);
-    setPassword('Civic@2026');
+    setPassword('JanSeva@2027');
     setError('');
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-12 bg-[#F4F7FA]">
+    <div className="min-h-screen grid lg:grid-cols-12 bg-[#F4F8F6]">
       <div className="hidden lg:flex lg:col-span-5 bg-navy-900 text-white p-12 flex-col justify-between relative overflow-hidden">
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-25"
           style={{
-            backgroundImage: 'radial-gradient(circle at 20% 80%, #14B8A6 0%, transparent 50%)',
+            backgroundImage: 'radial-gradient(circle at 20% 80%, #059669 0%, transparent 50%), radial-gradient(circle at 85% 15%, #EA580C 0%, transparent 45%)',
           }}
         />
         <div className="relative">
@@ -105,7 +105,7 @@ export function LoginPage() {
                 type="email"
                 required
                 className="input-field"
-                placeholder="you@civicshield.gov"
+                placeholder="name@civicshield.gov.in"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -129,7 +129,7 @@ export function LoginPage() {
 
           <div className="mt-5 card p-4">
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5">
-              Quick Demo Access (password: Civic@2026)
+              Quick Demo Access (password: JanSeva@2027)
             </div>
             <div className="grid grid-cols-2 gap-2">
               {DEMO_ACCOUNTS.map((acc) => (

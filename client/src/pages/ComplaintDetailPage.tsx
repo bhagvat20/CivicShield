@@ -396,7 +396,7 @@ export function ComplaintDetailPage() {
                     <XAxis type="number" tick={{ fontSize: 11 }} />
                     <YAxis dataKey="name" type="category" width={135} tick={{ fontSize: 11 }} />
                     <Tooltip />
-                    <Bar dataKey="contribution" name="Weighted Pts" fill="#0D9488" radius={[0, 6, 6, 0]} />
+                    <Bar dataKey="contribution" name="Weighted Pts" fill="#059669" radius={[0, 6, 6, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

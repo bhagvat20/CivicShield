@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import { z } from 'zod';
 import { AuditLog, SystemSetting } from '../models';
 import { authenticate, AuthRequest, requireRoles } from '../middleware/auth';
@@ -120,6 +121,84 @@ router.get(
       success: true,
       data: getAIService().getStatus(),
       note: 'All risk scoring and duplicate detection run transparently via configurable deterministic algorithms.',
+    });
+  })
+);
+
+router.get(
+  '/database/info',
+  authenticate,
+  requireRoles('admin'),
+  asyncHandler(async (_req, res) => {
+    const db = mongoose.connection.db;
+    if (!db) {
+      res.status(503).json({ success: false, error: { code: 'DB_UNAVAILABLE', message: 'Database connection not ready' } });
+      return;
+    }
+    const cols = await db.listCollections().toArray();
+    const collections = await Promise.all(
+      cols
+        .filter((c) => !c.name.startsWith('system.'))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map(async (c) => ({
+          name: c.name,
+          count: await db.collection(c.name).countDocuments(),
+        }))
+    );
+    const totalDocuments = collections.reduce((acc, c) => acc + c.count, 0);
+    res.json({
+      success: true,
+      data: {
+        databaseName: db.databaseName,
+        engine: 'MongoDB (Embedded 2dsphere)',
+        host: mongoose.connection.host || '127.0.0.1',
+        totalCollections: collections.length,
+        totalDocuments,
+        collections,
+      },
+    });
+  })
+);
+
+router.get(
+  '/database/collections/:name',
+  authenticate,
+  requireRoles('admin'),
+  asyncHandler(async (req, res) => {
+    const db = mongoose.connection.db;
+    if (!db) {
+      res.status(503).json({ success: false, error: { code: 'DB_UNAVAILABLE', message: 'Database connection not ready' } });
+      return;
+    }
+    const colName = String(req.params.name);
+    const cols = await db.listCollections({ name: colName }).toArray();
+    if (!cols.length || colName.startsWith('system.')) {
+      res.status(404).json({ success: false, error: { code: 'COLLECTION_NOT_FOUND', message: `Collection '${colName}' not found` } });
+      return;
+    }
+    const limit = Math.min(100, Math.max(1, Number(req.query.limit || 30)));
+    const collection = db.collection(colName);
+    const [total, rawDocs] = await Promise.all([
+      collection.countDocuments(),
+      collection.find({}, { projection: { passwordHash: 0 } }).limit(limit).toArray(),
+    ]);
+    const docs = rawDocs.map((doc) => {
+      const clean: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(doc)) {
+        if (k === 'passwordHash') continue;
+        clean[k] = v !== null && typeof v === 'object' ? JSON.stringify(v) : v;
+      }
+      return clean;
+    });
+    const columns = Array.from(new Set(docs.flatMap((d) => Object.keys(d)))).slice(0, 14);
+    res.json({
+      success: true,
+      data: {
+        collection: colName,
+        columns,
+        rows: docs,
+        total,
+      },
     });
   })
 );

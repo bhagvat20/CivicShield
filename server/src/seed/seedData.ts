@@ -224,11 +224,11 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
   const catBySlug = new Map(categories.map((c) => [c.slug, c]));
 
   // 5. Users (strong demo password hashed with bcrypt)
-  const demoPassHash = await bcrypt.hash('Civic@2026', 10);
+  const demoPassHash = await bcrypt.hash('JanSeva@2027', 10);
 
   const admin = await User.create({
     name: 'Dr. Kavitha Rao',
-    email: 'admin@civicshield.gov',
+    email: 'kavitha.rao@civicshield.gov.in',
     passwordHash: demoPassHash,
     phone: '+91-98450-10001',
     role: 'admin',
@@ -240,7 +240,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
     await User.insertMany([
       {
         name: 'Rajesh Kulkarni',
-        email: 'roads.officer@civicshield.gov',
+        email: 'rajesh.kulkarni@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-20001',
         role: 'officer',
@@ -249,7 +249,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Meenakshi Iyer',
-        email: 'elec.officer@civicshield.gov',
+        email: 'meenakshi.iyer@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-20002',
         role: 'officer',
@@ -258,7 +258,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Suresh Nair',
-        email: 'water.officer@civicshield.gov',
+        email: 'suresh.nair@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-20003',
         role: 'officer',
@@ -267,7 +267,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Anita Deshmukh',
-        email: 'drain.officer@civicshield.gov',
+        email: 'anita.deshmukh@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-20004',
         role: 'officer',
@@ -276,7 +276,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Mohammed Irfan',
-        email: 'sanit.officer@civicshield.gov',
+        email: 'mohammed.irfan@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-20005',
         role: 'officer',
@@ -285,7 +285,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Priya Menon',
-        email: 'traffic.officer@civicshield.gov',
+        email: 'priya.menon@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-20006',
         role: 'officer',
@@ -308,7 +308,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
     await User.insertMany([
       {
         name: 'Vikram Gowda',
-        email: 'roads.worker@civicshield.gov',
+        email: 'vikram.gowda@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-30001',
         role: 'field_worker',
@@ -318,7 +318,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Manjunath K',
-        email: 'roads.worker2@civicshield.gov',
+        email: 'manjunath.k@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-30002',
         role: 'field_worker',
@@ -328,7 +328,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Deepak Shetty',
-        email: 'elec.worker@civicshield.gov',
+        email: 'deepak.shetty@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-30003',
         role: 'field_worker',
@@ -337,7 +337,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Ravi Shankar',
-        email: 'water.worker@civicshield.gov',
+        email: 'ravi.shankar@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-30004',
         role: 'field_worker',
@@ -346,7 +346,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Karthik Babu',
-        email: 'drain.worker@civicshield.gov',
+        email: 'karthik.babu@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-30005',
         role: 'field_worker',
@@ -355,7 +355,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
       },
       {
         name: 'Santosh Kumar',
-        email: 'traffic.worker@civicshield.gov',
+        email: 'santosh.kumar@civicshield.gov.in',
         passwordHash: demoPassHash,
         phone: '+91-98450-30006',
         role: 'field_worker',
@@ -367,7 +367,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
   const [citizen1, citizen2, citizen3] = await User.insertMany([
     {
       name: 'Aarav Sharma',
-      email: 'citizen@civicshield.gov',
+      email: 'aarav.sharma@citizen.in',
       passwordHash: demoPassHash,
       phone: '+91-99001-11111',
       role: 'citizen',
@@ -375,7 +375,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
     },
     {
       name: 'Neha Verma',
-      email: 'neha.verma@example.com',
+      email: 'neha.verma@citizen.in',
       passwordHash: demoPassHash,
       phone: '+91-99001-22222',
       role: 'citizen',
@@ -383,7 +383,7 @@ export async function seedDatabase(options: { force?: boolean } = {}): Promise<v
     },
     {
       name: 'Rohan Joshi',
-      email: 'rohan.joshi@example.com',
+      email: 'rohan.joshi@citizen.in',
       passwordHash: demoPassHash,
       phone: '+91-99001-33333',
       role: 'citizen',
